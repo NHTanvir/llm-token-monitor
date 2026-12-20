@@ -1,0 +1,19 @@
+name = "codex"
+format = "jsonl"
+filter = { type = "event_msg", "payload.type" = "token_count" }
+counters = "delta"
+note = "Per-turn usage from last_token_usage. Not yet checked against a real session file."
+
+[paths]
+linux = ["~/.codex/sessions/**/rollout-*.jsonl"]
+macos = ["~/.codex/sessions/**/rollout-*.jsonl"]
+windows = ["~/.codex/sessions/**/rollout-*.jsonl"]
+
+[fields]
+ts = "timestamp"
+input = "payload.info.last_token_usage.input_tokens"
+output = "payload.info.last_token_usage.output_tokens"
+cache_read = "payload.info.last_token_usage.cached_input_tokens"
+
+[defaults]
+model = "codex"

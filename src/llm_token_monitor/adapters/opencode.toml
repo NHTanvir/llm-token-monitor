@@ -1,0 +1,21 @@
+name = "opencode"
+format = "json"
+filter = { role = "assistant" }
+dedupe = ["id"]
+counters = "delta"
+checked = "2026-12-14"
+note = "Reads the per-message JSON files; confirmed against 130 local message files."
+
+[paths]
+linux = ["~/.local/share/opencode/storage/message/*/*.json"]
+macos = ["~/.local/share/opencode/storage/message/*/*.json"]
+windows = ["~/.local/share/opencode/storage/message/*/*.json"]
+
+[fields]
+ts = "time.created"
+model = "modelID"
+input = "tokens.input"
+output = "tokens.output"
+cache_read = "tokens.cache.read"
+cache_write = "tokens.cache.write"
+session = "sessionID"

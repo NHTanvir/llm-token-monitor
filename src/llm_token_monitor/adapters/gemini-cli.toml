@@ -1,0 +1,19 @@
+name = "gemini-cli"
+format = "json"
+rows_path = "messages"
+filter = { type = "gemini" }
+dedupe = ["id"]
+counters = "delta"
+note = "Not yet checked against a real chat file."
+
+[paths]
+linux = ["~/.gemini/tmp/*/chats/session-*.json"]
+macos = ["~/.gemini/tmp/*/chats/session-*.json"]
+windows = ["~/.gemini/tmp/*/chats/session-*.json"]
+
+[fields]
+ts = "timestamp"
+model = "model"
+input = "tokens.input"
+output = "tokens.output"
+cache_read = "tokens.cached"
